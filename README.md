@@ -1,0 +1,56 @@
+# agent-rsi
+
+让 agent 从自己的 rollout 里自我改进的一套小框架。配套视频：《AI 替我交易 50 天》（ScalableX）。
+
+**一句话：对的 rollout 拿来迭代算法，错的 rollout 拿来反思，迭代模型和 harness。**
+
+```
+           ┌──────── 对的 rollout ────────┐
+rollout ──►│ 登记表 → 写死的判定线 → 配对判定（llm-honing）→ 加量/上线 │  慢：每一步都要证据
+           └──────── 错的 rollout ────────┘
+                 复盘：错在算法、模型，还是 harness？
+                 ├─ 模型   → 记忆规则（每次醒来先读）→ 蒸馏样本 → 本地小模型
+                 └─ harness → 代码守卫 / 定时检查（同一个错，代码不让再犯）   快：错一次就够
+```
+
+## 里面有什么
+
+| 模块 | 做什么 |
+|---|---|
+| `rsi/registry.py` | 每个改动上线前先占一行：预测、判定线、最坏情况、判定日期；之后记进展和结论 |
+| `rsi/judge.py` | 按 rollout 逐个配对判定。加利润的改动要 WinLoss 或 PairedInterval 选中，降风险的改动要 NoRegression 选中。装了 [llm-honing](https://github.com/HectorHHZ/llm-honing) 就用它的判定器，没装用简化版 |
+| `rsi/reef_client.py` | 可选：把每个改动的预测和实盘结果记到 [reef](https://github.com/Human-Agent-Society/reef)，给研究方法打分（实盘 / 预测） |
+| `rsi/whip.py` | 每天早上的自查：到期没判的、三天没进展的、今天必须复盘的 |
+| `rsi/postmortem.py` | 单个 rollout 亏超一个预算单位，当天复盘，只回答一个问题：错在哪一层 |
+| `rsi/memory.py` | 模型层第一步：一条规则一个文件（规则 / 为什么 / 下次怎么用） |
+| `rsi/distill.py` | 模型层第二步（OPD 里的 distillation）：把记忆和复盘导出成训练样本，蒸馏进本地小模型 |
+| `templates/PLAN.md` | 研究计划模板：线在跑之前写死，未来函数自查 |
+| `infra_watch.py` | 每天对比平台 changelog：策略之外的变化（新撮合引擎、专线、费率）往往比调参影响更大 |
+
+## 跑一下
+
+```bash
+pip install git+https://github.com/HectorHHZ/llm-honing   # 可选，不装用简化判定
+python examples/run_demo.py
+# 可选：REEF_URL=http://127.0.0.1:8900 python examples/run_demo.py
+```
+
+`examples/toy_market.py` 是一个玩具环境（没有任何真实行情）：价格随机游走，偶尔被大单砸过头再弹回，策略在价格下方挂单接住。demo 会走完整个循环：登记 → 配对回放 → llm-honing 判定 → 结论 → 每日自查 → 复盘 → 记忆规则 → 蒸馏样本。
+
+## 不包含
+
+真实交易策略、下单代码、行情数据、账户信息都不在这里。这是框架，不是策略，也不是投资建议。
+
+## 特别感谢
+
+- [llm-honing](https://github.com/HectorHHZ/llm-honing)：配对判定（WinLoss、NoRegression、PairedInterval）
+- [reef](https://github.com/Human-Agent-Society/reef)：研究打分和记分板
+
+---
+
+**English.** A small harness for agents that improve from their own rollouts. Good rollouts change the algorithm, but only
+through a registry with lines fixed before the run and a paired judge ([llm-honing](https://github.com/HectorHHZ/llm-honing)
+selectors). Bad rollouts trigger a same-day postmortem that asks one question (algorithm, model, or harness?) and turns the
+answer into a memory rule, a code guard, and distillation samples for a small local model. Optional scorecard on
+[reef](https://github.com/Human-Agent-Society/reef). `python examples/run_demo.py` runs the whole loop on a toy market.
+Framework only: no strategy, no market data, not financial advice.
