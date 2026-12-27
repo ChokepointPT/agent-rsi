@@ -3,7 +3,7 @@
 ## 为什么做
 ## 方法
 ## 判定线（写死，跑完只能更严，不能放松）
-- 加利润的改动：llm-honing 的 WinLoss 或 PairedInterval 选中，并且最差一个 rollout、最差一天都不比现在差。
+- 加利润的改动：llm-honing 的 PairedInterval 选中，并且最差一个 rollout、最差一天都不比现在差。
 - 降风险的改动：NoRegression(0.01) 选中，最差一个 rollout、最差一天不变差。
 - 样本量：<n>，前后两半各自为正。
 ## 未来函数自查

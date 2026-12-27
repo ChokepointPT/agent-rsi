@@ -1,6 +1,7 @@
 """Paired judge. Each task (one rollout: a map, a game, an episode) is scored for the candidate and the incumbent on the
-same task. A change that should earn more must be selected by WinLoss or PairedInterval; a change that should cut risk
-must be selected by NoRegression. Uses llm-honing's selectors when installed, a small fallback otherwise.
+same task. A change that should earn more must be selected by PairedInterval; a change that should cut risk must be
+selected by NoRegression. Until 0.2.0 WinLoss alone was enough with a margin of 0. That line was too soft: on pure noise it let 86 of 200
+useless changes through (examples/check_judge.py). Win and loss counts are still reported, they no longer decide. Uses llm-honing's selectors when installed, a small fallback otherwise.
 https://github.com/HectorHHZ/llm-honing"""
 import random, statistics
 
@@ -38,5 +39,5 @@ def judge(cand_by_task, inc_by_task, kind="improve", max_regression=0.01):
         out = {k: {"select": v.outcome == "select", "why": v.reason} for k, v in res.items()}
     else:
         out = _fallback(cand, inc, max_regression)
-    selected = out["no_regression"]["select"] if kind == "cut_risk" else (out["win_loss"]["select"] or out["paired_interval"]["select"])
+    selected = out["no_regression"]["select"] if kind == "cut_risk" else out["paired_interval"]["select"]
     return selected, out

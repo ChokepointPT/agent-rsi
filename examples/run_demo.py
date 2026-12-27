@@ -12,7 +12,7 @@ work = Path("demo_out"); shutil.rmtree(work, ignore_errors=True); work.mkdir(); 
 LOSS_UNIT, SEEDS = 3.0, range(1, 301)
 reg = Registry("registry.json")
 reg.add("depth-025", "rest the order 0.25 below the price instead of 0.20", "paired replay, 300 seeds",
-        prediction="more per contract, fewer fills", gate="WinLoss or PairedInterval selects AND worst rollout not worse",
+        prediction="more per contract, fewer fills", gate="PairedInterval selects AND worst rollout not worse",
         worst_case="one rollout loses size x price", judge_by=dt.date.today().isoformat())
 reef_client.record("depth-025", "deeper resting order on the toy market", "predicted: better per contract")
 
