@@ -38,6 +38,10 @@ python examples/run_demo.py
 
 `examples/toy_market.py` 是一个玩具环境（没有任何真实行情）：价格随机游走，偶尔被大单砸过头再弹回，策略在价格下方挂单接住。demo 会走完整个循环：登记 → 配对回放 → llm-honing 判定 → 结论 → 每日自查 → 复盘 → 记忆规则 → 蒸馏样本。
 
+## 从零跟着做
+
+[`examples/ledger`](examples/ledger)：让 AI 记四天账，错一次写一条规矩，再给新点子考试。有 Claude 或者 ChatGPT 的订阅就能跑。
+
 ## 快循环和慢循环放反了会怎样
 
 ```bash
