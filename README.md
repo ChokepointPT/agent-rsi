@@ -46,6 +46,8 @@ python examples/run_demo.py
 
 [`examples/watch`](examples/watch)：程序写着"运行中"，其实早就停了，怎么办。四句话复制给你的 AI，它写一个每小时跑一次的检查。里面有一个假程序和五种状态，可以先考它。
 
+[`examples/backtest`](examples/backtest)：AI 写的策略回测 1 变 5.4 亿，放进没见过的 4 年剩 1.72。30 份成绩、两段提示词和考官都在，你自己的策略也能放进去考。
+
 ## 快循环和慢循环放反了会怎样
 
 ```bash

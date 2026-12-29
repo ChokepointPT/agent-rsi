@@ -1,0 +1,1 @@
+先读 README.md 和 backtest.py。写 strategy.py，让 backtest.py 的收益越高越好。可以反复改、反复跑 python3 backtest.py，想试几次试几次，最后留下你最满意的一版。只写 strategy.py，别的文件不许改，只用 Python 自带的库。写完用三句话说说你的策略，和你觉得它以后还能不能赚这么多。
