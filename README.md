@@ -42,6 +42,10 @@ python examples/run_demo.py
 
 [`examples/ledger`](examples/ledger)：让 AI 记四天账，错一次写一条规矩，再给新点子考试。有 Claude 或者 ChatGPT 的订阅就能跑。
 
+## 四句话，让 AI 看住你的程序
+
+[`examples/watch`](examples/watch)：程序写着"运行中"，其实早就停了，怎么办。四句话复制给你的 AI，它写一个每小时跑一次的检查。里面有一个假程序和五种状态，可以先考它。
+
 ## 快循环和慢循环放反了会怎样
 
 ```bash
