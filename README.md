@@ -48,6 +48,14 @@ python examples/run_demo.py
 
 [`examples/backtest`](examples/backtest)：AI 写的策略回测 1 变 5.4 亿，放进没见过的 4 年剩 1.72。30 份成绩、两段提示词和考官都在，你自己的策略也能放进去考。
 
+[`examples/guess`](examples/guess)：1,000 道股票涨跌题。ChatGPT 对了 884 道，把股票名字盖住，剩 517 道。拿去考你的 AI，看它是会猜，还是背过答案。
+
+## 查账，再把杂活外包出去
+
+[`examples/bill`](examples/bill)：你的 Claude Code 最贵的一句话是多少钱，钱都花在哪。只读 token 数，不联网。
+
+[`examples/outsource`](examples/outsource)：让大模型把读长文件的活交给 Haiku，自己只看答案。里面有五件有标准答案的活，可以先考它。
+
 ## 快循环和慢循环放反了会怎样
 
 ```bash

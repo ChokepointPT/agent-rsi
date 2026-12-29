@@ -1,0 +1,5 @@
+{"1":["pricing.md","Pull out the first price table (model pricing). JSON object only: key = model name as printed, without links or the notes about retirement or availability, but keep the prompt-size note of the two Haiku 5.5 rows. Value = [base input, 5m cache write, 1h cache write, cache hit, output] as plain numbers."],
+"2":["job2.txt","把每条客服留言放进一个抽屉：退款、登录、物流、发票、夸奖。只输出一个 JSON 数组，按编号顺序，每条一个词。"],
+"3":["job3.txt","这 60 个视频标题里，有些是同一件事换了说法写了两遍。找出所有这样的成对标题。只输出 JSON 数组，每对写成 [小编号, 大编号]。"],
+"4":["pricing.md","Answer from the page only. JSON object only, q1 to q10, value = the number as a string, or null when the page does not say it.\nq1 free hours of code execution per organization per month\nq2 USD per hour of code execution beyond that\nq3 USD per 1,000 web searches\nq4 Batch API discount in percent\nq5 minimum credit purchase in USD\nq6 after how many reads the 1-hour cache saves money\nq7 multiplier for US-only inference\nq8 minimum execution time of code execution in minutes\nq9 messages per week included in the Max plan\nq10 USD per generated image"],
+"5":["job5.txt","这是一本流水账，每行一笔。按四类加总：吃、车（加油停车地铁打车洗车）、家（电费和家用品、修理）、书。只输出一个 JSON 对象，键是这四个字，值是总数。"]}
