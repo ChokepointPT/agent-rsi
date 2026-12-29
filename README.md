@@ -52,6 +52,8 @@ python examples/run_demo.py
 
 ## 查账，再把杂活外包出去
 
+[`examples/arena`](examples/arena)：AI 炒股擂台。2027 年 1 月 4 日开赛，ChatGPT、Claude、Muse 各拿 10,000 美元模拟盘，对 1,000 只乱选的猴子和标普 500。规矩先写死，选股单每周开盘前传到这里。
+
 [`examples/bill`](examples/bill)：你的 Claude Code 最贵的一句话是多少钱，钱都花在哪。只读 token 数，不联网。
 
 [`examples/outsource`](examples/outsource)：让大模型把读长文件的活交给 Haiku，自己只看答案。里面有五件有标准答案的活，可以先考它。
