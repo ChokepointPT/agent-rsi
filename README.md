@@ -50,9 +50,9 @@ python examples/run_demo.py
 
 [`examples/guess`](examples/guess)：1,000 道股票涨跌题。ChatGPT 对了 884 道，把股票名字盖住，剩 517 道。拿去考你的 AI，看它是会猜，还是背过答案。
 
-## 查账，再把杂活外包出去
-
 [`examples/arena`](examples/arena)：AI 炒股擂台。2027 年 1 月 4 日开赛，ChatGPT、Claude、Muse 各拿 10,000 美元模拟盘，对 1,000 只乱选的猴子和标普 500。规矩先写死，选股单每周开盘前传到这里。
+
+## 查账，再把杂活外包出去
 
 [`examples/bill`](examples/bill)：你的 Claude Code 最贵的一句话是多少钱，钱都花在哪。只读 token 数，不联网。
 
