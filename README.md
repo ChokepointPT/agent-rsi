@@ -52,6 +52,8 @@ python examples/run_demo.py
 
 [`examples/arena`](examples/arena)：AI 炒股擂台。2027 年 1 月 4 日开赛，ChatGPT、Claude、Muse 各拿 10,000 美元模拟盘，对 1,000 只乱选的猴子和标普 500。规矩先写死，选股单每周开盘前传到这里。
 
+[`examples/income`](examples/income)：每月发钱的基金，赢得了大盘吗。五只的结果，换成你的代号就能跑。里面写了第一遍算错的原因。
+
 ## 查账，再把杂活外包出去
 
 [`examples/bill`](examples/bill)：你的 Claude Code 最贵的一句话是多少钱，钱都花在哪。只读 token 数，不联网。
