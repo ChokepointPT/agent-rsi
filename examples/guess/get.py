@@ -3,7 +3,7 @@ import csv,io,json,time,urllib.request as u
 from pathlib import Path
 H=Path(__file__).parent; g=lambda x:u.urlopen(u.Request(x,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read()
 L=[(r['Symbol'].replace('.','-'),r['Security']) for r in csv.DictReader(io.StringIO(g('https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv').decode()))]
-json.dump(dict(L),open(H/'names.json','w')); bad=[]
+json.dump(dict(L),open(H/'names.json','w')); bad=[]; (H/'px').mkdir(exist_ok=True)
 for s,_ in L+[('^GSPC','S&P 500'),('BTC-USD','Bitcoin')]:
     f=H/f'px/{s}.json'
     if f.exists(): continue

@@ -10,6 +10,7 @@ for O in sorted((H/'ans').glob('*_*')):
             if i+1 in a: rows.append((x['date'],a[i+1][0]==x['y'],a[i+1][1],a[i+1][0]))
             else: miss+=1
     if not rows: continue
+    miss=len(L)-len(rows)      # a batch without a file counts as missing too
     D={}
     for d,ok,c,g in rows: D.setdefault(d,[0,0]); D[d][0]+=ok; D[d][1]+=1
     R=random.Random(1); V=list(D.values()); bs=sorted((lambda s:sum(a for a,_ in s)/sum(n for _,n in s))([R.choice(V) for _ in V]) for _ in range(10000))
