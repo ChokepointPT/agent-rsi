@@ -13,6 +13,8 @@ rollout ──►│ 登记表 → 写死的判定线 → 配对判定（llm-hon
                  └─ harness → 代码守卫 / 定时检查（同一个错，代码不让再犯）   快：错一次就够
 ```
 
+**每条片子的问题、答案、数据和限制**：[films](films/README.md)（中英文 / Chinese and English）
+
 ## 里面有什么
 
 | 模块 | 做什么 |
