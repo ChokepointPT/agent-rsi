@@ -7,13 +7,14 @@ Prices and payouts: Yahoo's public chart page. No tax, no trading cost."""
 import datetime as D,json,sys,time,urllib.request as u
 END='2026-12-29'
 FIX={('0050.TW','2014-10-24'):1.55/4}      # Yahoo: 0050 split 4 for 1 in June 2025, prices from 2014-01-02 on are divided by 4, this one payout and every price before that day are not
+DROP={('0050.TW','2022-08-02')}      # Yahoo lists a payout that day (0.0575 per share of today). The exchange's own list of ex dates (twse.com.tw, TWT49U) has none
 def get(t,a):
     e=lambda s:int(D.datetime.fromisoformat(s).replace(tzinfo=D.timezone.utc).timestamp())
     r=json.load(u.urlopen(u.Request(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1={e(a)}&period2={e(END)+86400}&interval=1d&events=div,splits',headers={'User-Agent':'Mozilla/5.0'}),timeout=30))['chart']['result'][0]
     g=r['meta']['gmtoffset']; day=lambda x:time.strftime('%Y-%m-%d',time.gmtime(x+g)); q=r['indicators']['quote'][0]['close']; j=r['indicators']['adjclose'][0]['adjclose']
     PX={day(t):(c,a) for t,c,a in zip(r['timestamp'],q,j) if c}; k=sorted(PX); bad=[(a,b,PX[a][0],PX[b][0]) for a,b in zip(k,k[1:]) if abs(PX[b][0]/PX[a][0]-1)>.3]
     if bad: sys.exit(f'{t}: the price jumps {bad}. A split that was not adjusted? Start after it.')
-    return PX,{day(x['date']):FIX.get((t,day(x['date'])),x['amount']) for x in r.get('events',{}).get('dividends',{}).values()}
+    return PX,{day(x['date']):FIX.get((t,day(x['date'])),x['amount']) for x in r.get('events',{}).get('dividends',{}).values() if (t,day(x['date'])) not in DROP}
 def run(f,i,a):
     F,fd=get(f,a); I,idv=get(i,a); days=sorted(set(F)&set(I)); d0=days[0]; days=[d for d in days if d<=END]; fr=fs=1e4/F[d0][0]; ir=ik=1e4/I[d0][0]; cash=0; S=[]; miss=[d for d in {**fd,**idv} if d>d0 and d not in days and d<=END]
     for d in days:
