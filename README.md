@@ -1,6 +1,6 @@
 # agent-rsi
 
-让 agent 从自己的 rollout 里自我改进的一套小框架。配套视频：《AI 替我交易 50 天》（ScalableX）。
+让 agent 从自己的 rollout 里自我改进的一套小框架。配套视频：《AI 替我交易 50 天》（YouTube 频道：老板醒醒）。
 
 **一句话：对的 rollout 拿来迭代算法，错的 rollout 拿来反思，迭代模型和 harness。**
 
@@ -55,6 +55,18 @@ python examples/run_demo.py
 [`examples/arena`](examples/arena)：AI 炒股擂台。2027 年 1 月 4 日开赛，ChatGPT、Claude、Muse 各拿 10,000 美元模拟盘，对 1,000 只乱选的猴子和标普 500。规矩先写死，选股单每周开盘前传到这里。
 
 [`examples/income`](examples/income)：每月发钱的基金，赢得了大盘吗。五只的结果，换成你的代号就能跑。里面写了第一遍算错的原因。
+
+[`examples/cross`](examples/cross)：黄金交叉买，死亡交叉卖，能赚钱吗。11 只股票，15 种配法，跑了 165 遍，赢过放着不动的有 7 遍。
+
+[`examples/exam`](examples/exam)：把最后三成的日子藏起来，考考你的策略。苹果身上变 670 倍的冠军，考了第 10,360 名。
+
+[`examples/double`](examples/double)：正二 00631L 和 0050，再把它放回 2000 年和 2008 年。
+
+[`examples/newyear`](examples/newyear)：抱着股票过年，还是先卖掉。台股 28 年的开门第一天，和放假时的美股放在一起看。
+
+[`examples/stops`](examples/stops)：停损停利怎么设。64 种设法，50 只股票，每天买一次，再试试卖掉以后马上买下一只。
+
+[`examples/coin`](examples/coin)：KD、RSI、MACD、布林通道，和一枚买卖次数一样多的硬币比。三个输给硬币，一个输给手续费。你自己的规矩也能放进去考。
 
 ## 查账，再把杂活外包出去
 
