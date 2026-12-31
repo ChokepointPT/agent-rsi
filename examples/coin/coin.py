@@ -3,6 +3,7 @@
     python3 coin.py                 TSMC (2330) with KD, RSI, MACD and Bollinger bands
     python3 coin.py 2317            another stock from Taiwan
     python3 coin.py all             50 stocks, 150 calls to the price source, so it takes a while the first time
+    python3 coin.py next            the 50 stocks behind them, ranks 51 to 100 on the same day
 
 Python 3, nothing to install. Uses ../stops/stops.py for the prices, keep the folders next to each other.
 
@@ -22,6 +23,11 @@ from stops import FIFTY, START, prices                                          
 
 BUY, SELL = log(1 - .001425), log(1 - .004425)
 AFTER, EDGE, COINS = 20, 60, 1000
+NEXT_FIFTY = """
+1314 2885 1710 2520 1905 2301 2618 2023 2325 2352 2418 1606 2446 2807 2337 2382 2808
+2327 6505 2379 9945 2827 1216 1504 1604 2607 2889 2603 2345 2381 2407 1301 2006 2501
+1402 1201 2449 2856 2820 2610 2371 2349 1712 2391 2609 2107 2312 1605 2606 2103
+""".split()
 
 
 def average(values, weight):
@@ -134,7 +140,7 @@ def report(name, results, dice):
 
 
 def main(args):
-    codes = FIFTY if args[:1] == ['all'] else [args[0] if args else '2330']
+    codes = {'all': FIFTY, 'next': NEXT_FIFTY}.get(args[0] if args else '', args[:1] or ['2330'])
     rows = {code: prices(code) for code in codes}
     print(f'{len(codes)} stock(s), 1 from {START} becomes ...\n')
     print(f"{'':10}{'up 20 days after':>22}{'':9}{'indi-':>10}{'typical':>10}{'coins':>10}{'doing':>13}{'better':>10}")

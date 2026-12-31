@@ -68,6 +68,8 @@ python examples/run_demo.py
 
 [`examples/coin`](examples/coin)：KD、RSI、MACD、布林通道，和一枚买卖次数一样多的硬币比。三个输给硬币，一个输给手续费。你自己的规矩也能放进去考。
 
+[`examples/fake`](examples/fake)：一份故意写错五个地方的台股回测，1 块变 3 亿 8 千多万。先给你的 AI 查，再看答案。五个全改完，剩 1.78。
+
 ## 查账，再把杂活外包出去
 
 [`examples/bill`](examples/bill)：你的 Claude Code 最贵的一句话是多少钱，钱都花在哪。只读 token 数，不联网。
