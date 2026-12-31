@@ -19,15 +19,10 @@ from math import exp, log
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'stops'))
-from stops import FIFTY, START, prices                                              # noqa: E402
+from stops import FIFTY, NEXT_FIFTY, START, prices                                  # noqa: E402
 
 BUY, SELL = log(1 - .001425), log(1 - .004425)
 AFTER, EDGE, COINS = 20, 60, 1000
-NEXT_FIFTY = """
-1314 2885 1710 2520 1905 2301 2618 2023 2325 2352 2418 1606 2446 2807 2337 2382 2808
-2327 6505 2379 9945 2827 1216 1504 1604 2607 2889 2603 2345 2381 2407 1301 2006 2501
-1402 1201 2449 2856 2820 2610 2371 2349 1712 2391 2609 2107 2312 1605 2606 2103
-""".split()
 
 
 def average(values, weight):

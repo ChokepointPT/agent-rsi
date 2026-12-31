@@ -39,6 +39,19 @@ A stop is an insurance against a crash, and the price is a good part of the aver
 
 The third row uses random draws, so your run will differ by about half a point.
 
+## Other stocks
+
+Does the answer hang on the list? The same rules on ranks 51 to 100 of the same day, 226,318 purchases (`python3 stops.py next` and `python3 stops.py next ways`):
+
+| | average | one in twenty ends at | bought October 2007 to June 2008 |
+|---|---|---|---|
+| no stop | +15.0 % | -41.4 % | -38.1 % |
+| stop at 10 %, the money waits | +9.1 % | -12.0 % | -10.8 % |
+| stop at 10 %, another stock the next day | +15.1 % | -37.8 % | -41.0 % |
+| ten stocks, no stop | +15.5 % | -22.9 % | -38.0 % |
+
+Selling at +10 % ends with a gain in 77.8 % again and earns +2.6 % on average. The stop at 10 % is reached in 62 % of the purchases, 77 % of those are above the buying price again within a year. Other numbers, the same order.
+
 ## What went wrong first
 
 The first run said +12.2 % for doing nothing. When a company reduces its capital there are fewer shares, the price jumps, and nobody has gained anything. The price source does not list these days. A simple check found them: Taiwan stops a stock at 10 % a day (7 % until June 2015), so a bigger step between two adjusted closes means that something is missing. There were 17 in 50 stocks. From 2011 on the exchange publishes the reference price. For six older ones no price was found, there the first open counts as unchanged.

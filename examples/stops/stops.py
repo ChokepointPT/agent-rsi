@@ -4,6 +4,7 @@
     python3 stops.py 2317 8 20      Hon Hai with your own pair: stop 8 %, target 20 %. 0 = not set
     python3 stops.py all            50 stocks, 150 calls to the price source, so it takes a while the first time
     python3 stops.py ways           the same 50: no stop, a stop, a stop and straight into the next one, ten stocks
+    python3 stops.py next           the 50 stocks behind them, ranks 51 to 100 on the same day. Also: next ways
 
 Python 3, nothing to install. Uses ../cross/cross.py for the prices, keep both folders next to each other.
 
@@ -35,6 +36,12 @@ FIFTY = """
 2409 2882 3009 2886 2888 2887 2201 2892 2801 2823 2883 2303 2204 2002 1722 2475 2834
 1313 2324 2311 2608 1310 2330 3012 2454 2880 2881 1304 3049 2891 2833 2317 2515 1440
 2105 2822 2357 9904 9907 2890 2884 2845 2854 1718 2315 1101 1303 2014 3006 2323
+""".split()
+# ranks 51 to 100 on the same day, to see whether the answer hangs on the list
+NEXT_FIFTY = """
+1314 2885 1710 2520 1905 2301 2618 2023 2325 2352 2418 1606 2446 2807 2337 2382 2808
+2327 6505 2379 9945 2827 1216 1504 1604 2607 2889 2603 2345 2381 2407 1301 2006 2501
+1402 1201 2449 2856 2820 2610 2371 2349 1712 2391 2609 2107 2312 1605 2606 2103
 """.split()
 
 
@@ -148,10 +155,10 @@ def table(title, cell, form):
         print(f'  {name(s):>13} ' + ''.join(f'{format(cell[s, t], form):>8}' for t in TARGETS))
 
 
-def ways():
+def ways(fifty=FIFTY):
     """Four people. All buy at the open of the same day and look again 250 trading days later."""
     dice = random.Random(2004)
-    tables = {code: {r[0]: r for r in prices(code)} for code in FIFTY}
+    tables = {code: {r[0]: r for r in prices(code)} for code in fifty}
     days = sorted({day for t in tables.values() for day in t})
     days = days[days.index(next(d for d in days if d >= START)):]
     closes = {}                                                                     # a company that is gone keeps its last price
@@ -172,7 +179,7 @@ def ways():
 
     result = {way: {} for way in ('no stop', 'stop 10 %, money waits', 'stop 10 %, next stock at once', 'ten stocks, no stop')}
     for i in range(len(days) - HOLD):
-        end, open_today = i + HOLD, [c for c in FIFTY if days[i] in tables[c]]
+        end, open_today = i + HOLD, [c for c in fifty if days[i] in tables[c]]
         alone = [leave(c, i, end, None)[1] * KEEP for c in open_today]
         result['no stop'][days[i]] = alone
         result['stop 10 %, money waits'][days[i]] = [leave(c, i, end, 10)[1] * KEEP for c in open_today]
@@ -181,7 +188,7 @@ def ways():
         for _ in range(5):
             value, j = 1.0, i
             while j < end:
-                sold, part = leave(dice.choice([c for c in FIFTY if days[j] in tables[c]]), j, end, 10)
+                sold, part = leave(dice.choice([c for c in fifty if days[j] in tables[c]]), j, end, 10)
                 value, j = value * part * KEEP, sold + 1
             chains.append(value)
         result['stop 10 %, next stock at once'][days[i]] = chains
@@ -194,9 +201,9 @@ def ways():
 
 
 def main(args):
-    if args[:1] == ['ways']:
-        return ways()
-    codes = FIFTY if args[:1] == ['all'] else args[:1] or ['2330']
+    if args[-1:] == ['ways']:
+        return ways(NEXT_FIFTY if args[:1] == ['next'] else FIFTY)
+    codes = {'all': FIFTY, 'next': NEXT_FIFTY}.get(args[0] if args else '', args[:1] or ['2330'])
     own = tuple(float(x) or None for x in args[1:3]) if len(args) > 2 else None
     stops, targets = (STOPS, TARGETS) if not own else ([own[0], None], [own[1], None])
     results = {(s, t): [] for s in stops for t in targets}

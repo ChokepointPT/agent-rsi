@@ -3,3 +3,5 @@ __pycache__/
 infra_snap/
 *.pyc
 examples/ledger/rules.md
+examples/fake/data/
+examples/*/prices/
