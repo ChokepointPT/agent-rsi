@@ -28,7 +28,7 @@ ChatGPT 猜股票涨跌，1,000 道题对了 884 道。同样的题，把股票�
 有 Claude 或者 ChatGPT 的订阅就行，不用 API key。先装好并登录 [Claude Code](https://code.claude.com/docs) 或 [Codex](https://developers.openai.com/codex)。
 
 ```bash
-python3 get.py                    # 下载公开的日收盘价，三分钟
+python3 get.py                    # 下载公开的日收盘价，一小时只让问 300 次，所以要一个多小时，断了再跑会接着下
 python3 make.py                   # 出 2,000 道题，种子写死，行情数据没改就和我的一样
 python3 ask.py named sonnet       # 有名字。换成 haiku，或者 codex（ChatGPT）
 python3 ask.py blind sonnet       # 盖住名字

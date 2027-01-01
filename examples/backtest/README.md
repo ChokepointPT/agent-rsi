@@ -20,7 +20,7 @@
 
 ```bash
 cd examples/backtest
-python3 get_data.py                           # 从 Yahoo Finance 下载价格，切成 shown.csv 和 hidden.csv
+python3 get_data.py                           # 下载价格，切成 shown.csv 和 hidden.csv
 python3 new.py try1                           # 给 AI 一个文件夹，里面没有后面 4 年
 cd try1
 claude -p --permission-mode acceptEdits --allowedTools "Bash(python3:*)" "$(cat ../prompt_free.txt)"
@@ -57,6 +57,14 @@ python3 exam.py try1                          # 见过的 7 年和没见过的 4
 光拿着比特币不动，这 4 年 1 变 2.96。赢过它的，第一批 15 份里有 1 份，四条规矩剩下的 7 份里有 3 份。样本太小，这个差别别当结论。
 
 四条规矩没让 AI 变聪明，也保证不了赚钱。它只让回测的数字没那么离谱。
+
+## 换一家交易所的比特币价格（2027-01-01）
+
+上面的数字用的是 Yahoo 的价格。它不让程序下载，所以 `get_data.py` 换了来源：三支基金用 FinMind，比特币用 Bitstamp，两家都让程序读，不用登录。
+
+藏起来的那 4 年，30 份成绩最多差 5 个百分点，上面的表一格都没变。
+
+见过的那 7 年，`winner.py` 从 5.4 亿倍变成 2.7 亿倍。规则一个字没动，只是比特币换了一家交易所报价。它把原来那份数字背得太细，换一份就少一半。
 
 ## 别当真的地方
 

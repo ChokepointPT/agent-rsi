@@ -1,21 +1,20 @@
-"""python3 score.py [--cached]   marks every picks/DAY.json to the last close -> score.json. Prices from Yahoo's public chart page, loaded again every time. --cached takes the ones from the last run.
+"""python3 score.py [--cached]   marks every picks/DAY.json to the last close -> score.json. Prices from FinMind's open data (us.py), loaded again every time: 504 questions, 300 an hour are allowed, so it takes about 65 minutes. --cached takes the ones from the last run.
 Buys at the open of the first trading day of the week, 0.1% of what is traded, no dividends. 1,000 monkeys: five random stocks a week, 20% each, same cost, seeds below."""
-import json,random,sys,time,urllib.request as u
+import json,random,sys,time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+sys.path[:0]=[str(Path(__file__).resolve().parent),str(Path(__file__).resolve().parent.parent/'px')]; from us import day      # us.py: in this folder or next door
+SINCE='2026-12-01'
 H=Path(__file__).parent; N=json.load(open(H/'names.json')); S=sorted(N); COST=.001; END='9999' if (H/'start.json').exists() else '2027-01-29'      # the contest stops here (start.json is only for dry runs)
 W=sorted(p.stem for p in (H/'picks').glob('*.json') if p.stem>=(json.load(open(H/'start.json')) if (H/'start.json').exists() else '2027-01-04'))
 (H/'px').mkdir(exist_ok=True)
 def get(s):
     f=H/f'px/{s}.json'
     if f.exists() and '--cached' in sys.argv: return
-    for k in range(4):
-        try:
-            r=json.loads(u.urlopen(u.Request(f'https://query1.finance.yahoo.com/v8/finance/chart/{s.replace("^","%5E")}?range=6mo&interval=1d',headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())['chart']['result'][0]; q=r['indicators']['quote'][0]
-            json.dump({time.strftime('%Y-%m-%d',time.gmtime(t+r['meta'].get('gmtoffset',0))):[o,c] for t,o,c in zip(r['timestamp'],q['open'],q['close']) if o and c},open(f,'w')); return
-        except Exception as e: err=e; time.sleep(2+k*4)
+    try: R=day(s,SINCE,fresh=True); json.dump({d:[o,c] for d,o,c,_ in R},open(f,'w')); return
+    except Exception as e: err=e
     f.unlink(missing_ok=True); print('no price',s,str(err)[:60])      # an old file would pass for today's price
-with ThreadPoolExecutor(4) as ex: list(ex.map(get,S+['^GSPC']))
+with ThreadPoolExecutor(2) as ex: list(ex.map(get,['^GSPC']+S))
 PX={s:json.load(open(H/f'px/{s}.json')) for s in S+['^GSPC'] if (H/f'px/{s}.json').exists()}; D=[d for d in sorted(PX['^GSPC']) if W and W[0]<=d<=END]
 gone=[s for s in S if s not in PX]
 if len(gone)>3: sys.exit(f'{len(gone)} of {len(S)} stocks have no price, run it again')

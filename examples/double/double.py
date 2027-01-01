@@ -22,7 +22,7 @@ def table(dataset, code, start):
     saved = Path(__file__).parent / 'prices' / f'{dataset}_{code}.json'
     if not saved.exists():
         query = urllib.parse.urlencode(dict(dataset=dataset, data_id=code, start_date=start, end_date=END))
-        request = urllib.request.Request('https://api.finmindtrade.com/api/v4/data?' + query, headers={'User-Agent': 'Mozilla/5.0'})
+        request = urllib.request.Request('https://api.finmindtrade.com/api/v4/data?' + query, headers={'User-Agent': 'python-script/1.0'})
         try:
             rows = json.load(urllib.request.urlopen(request, timeout=90))['data']
         except urllib.error.HTTPError as e:

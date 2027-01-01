@@ -29,7 +29,7 @@ REDUCED = {'2412': {'2008-01-09': .0909091, '2009-03-20': .1646705, '2010-02-08'
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'python-script/1.0'})
     try:
         return json.load(urllib.request.urlopen(request, timeout=90))
     except urllib.error.HTTPError as e:
@@ -77,16 +77,12 @@ def taiwan(code):
     return rows
 
 
-def us(ticker, since=1022889600):
-    """Yahoo's prices, payouts put back through its adjusted close. `since` in seconds, 1022889600 is 2002-06-01."""
-    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={since}&period2=1830384000&interval=1d'
-    d = fetch(url)['chart']['result'][0]
-    quote, adjusted = d['indicators']['quote'][0], d['indicators']['adjclose'][0]['adjclose']
+def us(ticker):
+    """Already divided by splits. The adjusted close also puts the payouts back, the open is moved by the same factor."""
     rows = []
-    for t, o, c, a in zip(d['timestamp'], quote['open'], quote['close'], adjusted):
-        day = time.strftime('%Y-%m-%d', time.gmtime(t))
-        if o and c and a and day <= END:
-            rows.append((day, o * a / c, a))
+    for r in finmind('USStockPrice', ticker):
+        if r['Open'] and r['Close'] and r['Adj_Close']:
+            rows.append((r['date'], r['Open'] * r['Adj_Close'] / r['Close'], r['Adj_Close']))
     return rows
 
 

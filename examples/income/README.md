@@ -19,9 +19,13 @@ Payouts taken as cash: QYLD paid 11,305 and 6,676 is left. Sell the same cash ou
 
 ## The mistake in the first run
 
-The first run said 0056 beat 0050 by almost two to one. 0050 split 4 for 1 in June 2025. Yahoo divides its prices by 4 from 2014-01-02 on, but not on 2013-12-31, and not the payout of 2014-10-24. One wrong day turned the result around. The program now stops when a price moves more than 30 % in a day, and the payout is corrected in `FIX`.
+The first run said 0056 beat 0050 by almost two to one. 0050 split 4 for 1 in June 2025. Yahoo divides its prices by 4 from 2014-01-02 on, but not on 2013-12-31, and not the payout of 2014-10-24. One wrong day turned the result around. The program stops when a price moves more than 30 % in a day.
 
-A second one, found on 2026-12-31: Yahoo lists a 0050 payout on 2022-08-02 that is not in the exchange's own list of ex dates (twse.com.tw, 除權除息計算結果表). It is dropped in `DROP`. 0050 went from 90,646 to 90,466. All other 0050 and 0056 payouts since 2014 match the exchange.
+A second one, found on 2026-12-31: Yahoo lists a 0050 payout on 2022-08-02 that is not in the exchange's own list of ex dates (twse.com.tw, 除權除息計算結果表). Without it 0050 goes from 90,646 to 90,466. All other 0050 and 0056 payouts since 2014 match the exchange.
+
+## Where the prices come from
+
+The table was made with Yahoo's prices. Yahoo turns away programs that do not pretend to be a browser, so since 2027-01-01 the program uses FinMind's open data, which needs no login. For US funds it works the payouts out from the adjusted close. Every number per year is still the same, the final values move by up to half a per cent. Three of XYLD's 156 payouts are too small to be seen that way.
 
 ## What this does not say
 

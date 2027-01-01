@@ -9,7 +9,7 @@ def get(url, f):
     if not os.path.exists('data/' + f):
         os.makedirs('data', exist_ok=True); time.sleep(1)
         while True:
-            try: d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}))); break
+            try: d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'python-script/1.0'}))); break
             except urllib.error.HTTPError as e:
                 if e.code != 402: raise
                 print('这个小时免费的次数用完了，等十分钟再接着抓', flush=True); time.sleep(600)
