@@ -16,6 +16,16 @@ Each entry gives the question, the answer, the data cutoff, the method and the l
 - Limits: four assets, a strong Bitcoin period, small batches. Another period can give another result
 - Video (Chinese): https://youtu.be/4LAz_GnBUts
 
+## 让 ChatGPT 猜股票涨跌，准吗？/ Can ChatGPT predict whether a stock goes up?
+
+**答案** 看得见名字和日期，1,000 道题 ChatGPT 对 884 道，Claude 对 791 道。把名字和日期盖住，同样的题只对 517 道和 501 道，跟抛硬币一样。换成训练截止以后的日子，名字和日期都给，对 509 道和 478 道。它们没在猜，它们背过答案。
+**Answer** With names and dates visible ChatGPT got 884 of 1,000 questions right and Claude 791. With names and dates hidden the same questions gave 517 and 501, a coin flip. On days after their training cutoff, names and dates visible, 509 and 478. They were not predicting, they remembered.
+
+- Data: S&P 500 stocks on 50 random days from 2016 to 2025, 13 weeks of closes given, question: up or down after 21 trading days. Half of the answers are up, moves under 2 % are left out. Third round: 2026-11-03 to 2026-11-24
+- Method: GPT-6.3 Astra and Sonnet 5.6, tools off, no web. Questions and script: [examples/guess](../examples/guess)
+- Limits: only names, dates and prices were given, no news. It shows that a good backtest is not a forecast, it does not show that AI can never trade
+- Video (Chinese): https://youtu.be/eTPSvHknX0U
+
 ## 照抄佩洛西买股票能赚多少？/ How much would copying Nancy Pelosi's disclosed trades have made?
 
 **答案** 41 笔公开申报的看涨期权买入，换成正股，公开后下一个交易日才买，拿到 2026-12-21：+115%。同样的日子买标普 500 是 +70%。拿掉英伟达和美光，+75% 对 +74%，差不多打平。
