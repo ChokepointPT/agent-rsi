@@ -1,6 +1,6 @@
 # 高股息 ETF 赢得过 0050 吗？24 支全部算完：0 支。换一天开始算，答案倒过来
 
-台湾的高股息 ETF，上市满一年的有 24 支。我让 AI 把每一支从上市第一天算到 2026 年底，配息全部买回去，跟同一天买 0050 比。赢过 0050 的，0 支。正中间那支，0050 变成 100 元的时候，它是 62 元。
+台湾的高股息 ETF，上市满一年的有 24 支。我让 AI 把每一支从上市第一天算到 2026 年底，配息全部买回去，跟同一天买 0050 比。赢过 0050 的，0 支。正中间那支，0050 变成 100 元的时候，它是 63 元。
 
 可是谁赢，要看从哪天算到哪天。停在 2023 年底，14 支里有 9 支赢。2026 年每个月底买一次，抱到年底，264 次里 230 次是高股息赢。
 
@@ -28,8 +28,8 @@ python3 highyield.py --all                    下面所有的表
 | 00878 | 國泰永續高股息 | 2020-07-20 | 296,496 | 446,101 | 66 |
 | 00929 | 復華台灣科技優息 | 2023-06-09 | 204,908 | 309,293 | 66 |
 | 00946 | 群益科技高息成長 | 2024-05-09 | 155,701 | 237,202 | 66 |
-| 00939 | 統一台灣高息動能 | 2024-03-20 | 157,460 | 248,504 | 63 |
-| 00930 | 永豐ESG低碳高息 | 2023-07-13 | 185,491 | 301,968 | 61 |
+| 00939 | 統一台灣高息動能 | 2024-03-20 | 158,978 | 248,504 | 64 |
+| 00930 | 永豐ESG低碳高息 | 2023-07-13 | 188,806 | 301,968 | 63 |
 | 00713 | 元大台灣高息低波 | 2017-09-27 | 357,919 | 595,740 | 60 |
 | 00944 | 野村趨勢動能高息 | 2024-05-09 | 141,065 | 237,202 | 59 |
 | 00900 | 富邦特選高股息30 | 2021-12-22 | 166,865 | 295,790 | 56 |
@@ -92,7 +92,7 @@ python3 highyield.py --all                    下面所有的表
 - 股价和配息是证交所每天公布的。配息那天，用除息参考价把钱买回去。0050 在 2025 年 6 月一拆四，也还原了。2016 年以前（只有 0056 和 0050）用 FinMind 的资料。
 - 第一天用收盘价买。上市不到 60 个交易日的，不算输赢。
 - 扣股利税以后，税率 12% 和 30% 都算过，把配息全部当成股利，还是 0 支（funds.csv 的最后两栏）。
-- 更正，2027 年 1 月 1 日晚上：第一版少了 2025 年 6 月 11 到 17 日五个交易日，几支在那几天除息，少算了一次配息。补上以后，赢过 0050 的还是 0 支。
+- 更正，2027 年 1 月 1 日晚上：第一版少抓了 2025 年 6 月 11 到 17 日五个交易日，也没把台风休市那几次除息挪到下一个交易日，所以有几支少算了一次配息。补上以后，赢过 0050 的还是 0 支。
 - 六个问题在看到结果以前就写好。停在每年最后一天、2026 年每个月底买、一年里最深跌多少，是看到第一个答案以后加的。
 
 ## 老实说
@@ -103,4 +103,4 @@ python3 highyield.py --all                    下面所有的表
 
 ## In English
 
-24 high dividend ETFs of Taiwan against 0050 (the 50 largest companies), all payouts put back in, each from its own first day to 2026-12-31: 0 of 24 ahead, the one in the middle has 62 where 0050 has 100. The answer depends on the days: stopped at the end of 2023, 9 of 14 were ahead. Bought at any month's end of 2026 and held to the end of the year, 230 of 264 were ahead. They fell less inside every one of the nine years. Source: Taiwan Stock Exchange, before 2017 FinMind. Video: YouTube 老板醒醒.
+24 high dividend ETFs of Taiwan against 0050 (the 50 largest companies), all payouts put back in, each from its own first day to 2026-12-31: 0 of 24 ahead, the one in the middle has 63 where 0050 has 100. The answer depends on the days: stopped at the end of 2023, 9 of 14 were ahead. Bought at any month's end of 2026 and held to the end of the year, 230 of 264 were ahead. They fell less inside every one of the nine years. Source: Taiwan Stock Exchange, before 2017 FinMind. Video: YouTube 老板醒醒.
