@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>台股手帳</title><style>*{box-sizing:border-box}
+:root{--ink:#142f37;--muted:#526970;--brand:#08695f;--line:#e2eae9;--pale:#e5f5ef;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);background:#f2f6f5;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main,.bar,.hero{width:min(100%,690px);margin:auto}
+.mast{background:#103940;color:white}
+.hero{position:relative;overflow:hidden;padding:26px 19px 20px;isolation:isolate}
+.hero svg{position:absolute;right:0;bottom:0;width:59%;height:100%;z-index:-1}
+h1,h2,h3,p,ul{margin:0}
+h1{letter-spacing:.08em;font-size:30px;margin:4px 0}
+.stamp{color:#9be5cf;font-size:14px;font-weight:600;letter-spacing:.045em}
+.hero p{font-size:13px;color:#e1f0ef;text-shadow:0 1px 3px #103940}
+nav{background:white;position:sticky;z-index:1;top:0;box-shadow:0 2px 9px #0d393508;border-bottom:1px solid var(--line)}
+.bar{display:flex;padding:0 6px}
+a{flex:1;text-align:center;text-decoration:none;font-weight:600;color:var(--brand);padding:14px 0;font-size:15px}
+a:hover,a:focus-visible{background:var(--pale)}
+a:last-child{color:var(--muted)}
+main{padding:0 16px 48px}
+section{margin-top:28px}
+h2,.sub,header,.dividends li,summary,.switches{display:flex;align-items:center;gap:8px}
+h2{font-size:21px;letter-spacing:.02em}
+h2 svg{width:23px;height:23px;color:var(--brand);stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.count{background:#d8eee6;color:var(--brand);padding:2px 9px;border-radius:8px;font-size:13px;font-weight:600}
+p,.metrics,.period,small,th,li span{color:var(--muted)}
+section>p{font-size:14px;margin:4px 0 14px}
+.card,.panel{margin-top:12px;border-radius:16px;background:white;box-shadow:0 2px 5px #183d3c06;border:1px solid var(--line);overflow:hidden}
+.card{padding:14px 16px 16px}
+header{justify-content:space-between;flex-wrap:wrap;gap:3px}
+h3{font-size:18px;line-height:1.45}
+small{font-size:13px;font-weight:500;letter-spacing:.025em;margin-left:3px}
+.period{font-size:13px}
+.metrics{display:grid;grid-template-columns:1fr 1.1fr 1fr;font-size:13px;margin-top:14px}
+.metrics>div:nth-child(2){text-align:center}
+.metrics>div:last-child{text-align:right}
+strong{display:block;font-size:clamp(18px,5.5vw,22px);line-height:29px;margin-top:2px;color:var(--ink)}
+.gain{color:#bd393c}
+.loss{color:#00765b}
+.pending{font-size:15px;color:#925000}
+.estimate{background:#fff6e6;padding:8px 10px;color:#784800;font-size:14px;margin:12px 0 0;border-radius:8px}
+.estimate b{white-space:nowrap}
+.sub{margin:23px 0 0;font-size:17px;font-weight:bold;justify-content:space-between}
+.sub span{font-size:13px;color:var(--muted);font-weight:500}
+.fees{padding-top:12px;text-align:center}
+.fees label{display:inline-block;padding:10px 5px;cursor:pointer;font-size:14px}
+.fees label+input{margin-left:4%}
+input{margin:0;width:17px;height:17px;accent-color:var(--brand);vertical-align:middle}
+.fees table{margin-top:10px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:11px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500}
+tbody th{font-size:16px;color:var(--ink)}
+th:first-child{text-align:left;padding-left:16px}
+tr>:last-child{padding-right:16px;background:#edf8f4;color:var(--brand);font-weight:bold}
+.free,.down{display:none}
+#waive:checked~.min,#floor:checked~.near{display:none}
+#waive:checked~#floor:checked~.free.down,#waive:checked~#floor:not(:checked)~.free.near,#waive:not(:checked)~#floor:checked~.min.down{display:table}
+.note{text-align:left;padding:12px 15px;font-size:13px;line-height:1.7}
+ul{list-style:none;padding:0}
+li+li{border-top:1px solid var(--line)}
+.dividends li{padding:16px;gap:12px;flex-wrap:wrap}
+time{background:var(--pale);color:var(--brand);font-size:15px;font-weight:650;border-radius:9px;padding:7px 9px}
+.dividends strong{margin:0 0 0 auto;font-size:19px}
+details{font-size:14px}
+summary{cursor:pointer;justify-content:space-between;font-size:16px;padding:15px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--brand)}
+details[open] summary:after{content:"−"}
+details p{padding:0 16px 14px;overflow-wrap:anywhere}
+details b{color:var(--ink)}
+.audit{margin-top:24px;padding-top:20px;border-top:1px solid #d7e4e1}
+.audit h2{font-size:19px}
+.audit h3{padding:12px 15px;font-size:15px;background:#e0eeea;color:#20544e}
+.audit li{padding:11px 15px;font-size:15px;font-weight:600;display:flex;gap:3px 12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.audit li span{font-size:13px;font-weight:400}
+@media(max-width:365px){main{padding:0 10px 36px}.card,.dividends li{padding:13px 11px}.dividends li{gap:7px}th,td{padding:10px 4px}.period{font-size:12px}h3{font-size:16px}.metrics{font-size:12px}.estimate{font-size:13px}.fees label{font-size:13px}}
+@media print{nav,.switches{display:none}.card,li,table{break-inside:avoid}}
+</style></head>
+<body>
+<div class="mast"><div class="hero">
+<svg aria-hidden="true" viewBox="0 0 240 150" preserveAspectRatio="xMaxYMax meet">
+<circle cx="188" cy="66" r="45" fill="#215359"/><circle cx="188" cy="66" r="33" fill="#ffcf83"/>
+<path fill="#27716c" d="M0 150L42 119 86 79 102 84 136 52 181 91 208 70 240 71V150Z"/>
+<path fill="#58aa93" d="M106 81L136 52 158 71 137 61 132 69 129 65Z"/>
+<path fill="#185751" d="M0 150L61 100 98 120 148 83 173 101 221 58 240 52V150Z"/>
+<path fill="#103940" d="M0 150V96L56 115 78 107 129 132 184 102 214 105 240 86V150Z"/>
+<g stroke="#a1dad0" stroke-linecap="round"><path d="M87 46h30m-17-6h23m84-5h22"/></g></svg>
+<div class="stamp">2027/01/01　·　離線版</div>
+<h1>台股手帳</h1>
+<p>行情截至 2026/12/31　·　金額均為新台幣</p>
+</div></div>
+<nav aria-label="段落導覽"><div class="bar"><a href="#offer">抽籤</a><a href="#fee">當沖</a><a href="#dividend">除息</a><a href="#excluded">未列入</a></div></nav>
+<main>
+<section id="offer">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V9A3 3 0 0 0 21 15V19H3V15A3 3 0 0 0 3 9Z M14 5V8 M14 11V13 M14 16V19"/></svg>今天可申購<span class="count">3 檔</span></h2>
+<p>依公告申購期間列出，元旦能否送單請向券商確認。市價取自頁首所列行情日，每張 1,000 股，價差未扣費用。</p>
+<article class="card">
+<header><h3>兆捷 <small>6959</small></h3><span class="period">2026/12/30 起 · 01/04 截止</span></header>
+<div class="metrics">
+<div>實際承銷價<strong class="pending">還沒公布</strong></div>
+<div>興櫃最新成交<strong>91.6</strong></div>
+<div>一張價差<strong class="pending">待定價</strong></div>
+</div><div class="estimate">暫定承銷價 115 元 · 暫估一張差 <b class="loss">−23,400 元</b></div></article><article class="card">
+<header><h3>仲恩生醫 <small>7729</small></h3><span class="period">2026/12/30 起 · 01/04 截止</span></header>
+<div class="metrics">
+<div>實際承銷價<strong class="">135.98</strong></div>
+<div>興櫃最新成交<strong>149.5</strong></div>
+<div>一張價差<strong class="gain">+13,520</strong></div>
+</div></article><article class="card">
+<header><h3>穎漢 <small>4562</small></h3><span class="period">2026/12/31 起 · 01/05 截止</span></header>
+<div class="metrics">
+<div>實際承銷價<strong class="">18</strong></div>
+<div>上市收盤<strong>29.90</strong></div>
+<div>一張價差<strong class="gain">+11,900</strong></div>
+</div></article>
+<div class="sub">即將開放申購<span>2 檔</span></div>
+<article class="card">
+<header><h3>山太士 <small>3595</small></h3><span class="period">01/08 開始 · 01/12 截止</span></header>
+<div class="metrics">
+<div>實際承銷價<strong class="pending">還沒公布</strong></div>
+<div>興櫃最新成交<strong>354</strong></div>
+<div>一張價差<strong class="pending">待定價</strong></div>
+</div><div class="estimate">暫定承銷價 252 元 · 暫估一張差 <b class="gain">+102,000 元</b></div></article><article class="card">
+<header><h3>瑞宇 <small>6842</small></h3><span class="period">01/08 開始 · 01/12 截止</span></header>
+<div class="metrics">
+<div>實際承銷價<strong class="pending">還沒公布</strong></div>
+<div>興櫃最新成交<strong>63.7</strong></div>
+<div>一張價差<strong class="pending">待定價</strong></div>
+</div><div class="estimate">暫定承銷價 42 元 · 暫估一張差 <b class="gain">+21,700 元</b></div></article>
+<details class="panel"><summary>承銷價與市價怎麼選？</summary>
+<p><b>認購金額</b>以公告的「實際承銷價(元)」為準。「承銷價(元)」是暫定價。仲恩生醫暫定 158.6 元，實際 135.98 元。標示「未訂出」時，實際價寫「還沒公布」，只用暫定價試算。</p>
+<p><b>一張價差</b>＝（市價 − 實際承銷價）× 申購股數。這些股票每筆可申購一張。「承銷股數」和「實際承銷股數」是整案數量。價差可能隨行情與定價變動。</p>
+<p><b>市價</b>以證券代號比對行情。上市、上櫃分別取 ClosingPrice、Close 收盤價。興櫃取 LatestPrice 最新成交價，較能反映最後一筆交易，Average 是均價，買賣報價則未必成交。申購表的兆捷在興櫃行情中名為兆捷科技。</p>
+<p><b>申購期間</b>以申購開始日到申購結束日為準，兩端均含當日。抽籤日與撥券日是後續作業日期。</p></details>
+</section>
+<section id="fee">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7H16 M8 12H9 M12 12H13 M16 12V17 M8 17H9 M12 17H13"/></svg>當沖成本試算</h2>
+<p>同價買賣各一張，手續費打 2.8 折。合計含買賣雙邊手續費及賣出證交稅，單位為元。</p>
+<div class="panel fees">
+<input type="checkbox" id="waive"><label for="waive">免最低手續費</label>
+<input type="checkbox" id="floor"><label for="floor">捨去小數</label>
+<table class="min near"><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><th scope="row">10</th><td>40</td><td>15</td><td>55</td></tr><tr><th scope="row">50</th><td>40</td><td>75</td><td>115</td></tr><tr><th scope="row">100</th><td>80</td><td>150</td><td>230</td></tr><tr><th scope="row">500</th><td>400</td><td>750</td><td>1,150</td></tr><tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table><table class="min down"><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><th scope="row">10</th><td>40</td><td>15</td><td>55</td></tr><tr><th scope="row">50</th><td>40</td><td>75</td><td>115</td></tr><tr><th scope="row">100</th><td>78</td><td>150</td><td>228</td></tr><tr><th scope="row">500</th><td>398</td><td>750</td><td>1,148</td></tr><tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table><table class="free near"><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><th scope="row">10</th><td>8</td><td>15</td><td>23</td></tr><tr><th scope="row">50</th><td>40</td><td>75</td><td>115</td></tr><tr><th scope="row">100</th><td>80</td><td>150</td><td>230</td></tr><tr><th scope="row">500</th><td>400</td><td>750</td><td>1,150</td></tr><tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table><table class="free down"><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><th scope="row">10</th><td>6</td><td>15</td><td>21</td></tr><tr><th scope="row">50</th><td>38</td><td>75</td><td>113</td></tr><tr><th scope="row">100</th><td>78</td><td>150</td><td>228</td></tr><tr><th scope="row">500</th><td>398</td><td>750</td><td>1,148</td></tr><tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table>
+<p class="note">試算假設每邊手續費為股價 × 1,000 股 × 0.1425% × 0.28，預設各自四捨五入至元、每邊最低 20 元。賣出稅按符合現股當沖優惠的 0.15% 估算。清單未載費率，實際收費依券商與當日規定為準。</p>
+</div></section>
+<section id="dividend">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3V7 M17 3V7 M3 10H21 M9 15L11 17 15 13"/></svg>接下來除息<span class="count">2 檔</span></h2>
+<p>依證交所預告表的除權除息日期排序。每股配息取「現金股利」，配股率表示可配股數的比例。下列日期為除息日，入帳日另計。</p>
+<ul class="panel dividends"><li><time>01/05</time><h3>聯發科 <small>2454</small></h3><strong>24.5 元</strong></li><li><time>01/18</time><h3>青松健康 <small>6931</small></h3><strong>0.12 元</strong></li></ul>
+</section>
+<details class="panel"><summary>資料來源與範圍</summary>
+<p>依 2027/01/01 下載的證交所公開申購公告、除權除息預告表，以及證交所上市和櫃買中心上櫃、興櫃行情製作。行情表僅用於查價。除息範圍限所附證交所預告表。離線內容不會自動更新。</p></details>
+<section class="audit" id="excluded">
+<h2>未列入的項目<span class="count">32 筆</span></h2>
+<p>逐筆列出申購公告及除權除息預告表中排除的項目。同名公債以代號區分。</p>
+<div class="panel"><h3>公開申購 · 12 筆</h3><ul><li><div>116央債甲01 <small>A161AA</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債甲01 <small>A161AB</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債甲01 <small>A161AC</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債甲01 <small>A161AD</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債甲01 <small>A161AO</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債乙01 <small>A162AA</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債乙01 <small>A162AB</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債乙01 <small>A162AC</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債乙01 <small>A162AD</small></div><span>中央登錄公債，非股票</span></li><li><div>116央債乙01 <small>A162AO</small></div><span>中央登錄公債，非股票</span></li><li><div>碩正 <small>7669</small></div><span>已取消申購</span></li><li><div>超秦 <small>8345</small></div><span>2026/12/30 申購截止</span></li></ul></div>
+<div class="panel"><h3>除權除息 · 20 筆</h3><ul><li><div>主動國泰動能高息 <small>00400A</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>主動摩根台灣鑫收 <small>00401A</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>主動中信台灣收益 <small>00406A</small></div><span>ETF，非股票</span></li><li><div>元大高股息 <small>0056</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>群益半導體收益 <small>00927</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>統一台灣高息動能 <small>00939</small></div><span>ETF，非股票</span></li><li><div>元大台灣價值高息 <small>00940</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>野村趨勢動能高息 <small>00944</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>群益科技高息成長 <small>00946</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>群益優選非投等債 <small>00953B</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>主動聯博全球非投 <small>00984D</small></div><span>ETF，非股票</span></li><li><div>群益ESG投等債0-5 <small>00985B</small></div><span>ETF，非股票 · 收益分配還沒公布</span></li><li><div>葡萄王 <small>1707</small></div><span>2026/12/30 已除息</span></li><li><div>千興 <small>2025</small></div><span>只有除權，無除息 · 增資認購價還沒公布</span></li><li><div>汎德永業 <small>2247</small></div><span>2026/12/30 已除息</span></li><li><div>禾伸堂 <small>3026</small></div><span>只有除權，無除息</span></li><li><div>新唐 <small>4919</small></div><span>只有除權，無除息</span></li><li><div>邁科 <small>6831</small></div><span>只有除權，無除息 · 2026/12/30 已除權</span></li><li><div>全福生技 <small>6885</small></div><span>只有除權，無除息 · 2026/12/31 已除權</span></li><li><div>聚賢研發-創 <small>7631</small></div><span>2026/12/30 已除息</span></li></ul></div>
+</section></main></body></html>

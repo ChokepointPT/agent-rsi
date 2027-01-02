@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e393a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>台股日報｜申購、當沖與除息</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#112f36;--muted:#536970;--green:#006956;--rule:#dce6e4;--pale:#e5f5ee;--paper:#fff}
+html{scroll-padding-top:4.3rem}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header,h2,.estimate,.row,nav,a{display:flex;align-items:center}
+header,.estimate,.row{justify-content:space-between;gap:.35rem;flex-wrap:wrap}
+h1,h2,h3,h4,dl,dd,p{margin:0}
+svg{width:1.27em;height:1.27em;flex:none}
+main,.top,nav{width:min(100% - 1.5rem,40rem);margin:auto}
+.mast{background:#0e393a;color:white}
+.top{padding:1.5rem .35rem 1.15rem}
+.top .row{font-size:.85rem;letter-spacing:.04em;color:#c5e9dd}
+.offline{display:flex;align-items:center;gap:.45rem}
+.offline:before{content:"";width:.45rem;height:.45rem;background:#89e3bb;border-radius:50%}
+h1{display:flex;align-items:center;gap:.6rem;font-size:1.85rem;letter-spacing:.05em;margin:.35rem 0}
+h1 svg{color:#97e6be}
+.top p{font-size:.84rem;color:#d3e5df}
+.links{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--rule)}
+nav a{justify-content:center;gap:.4rem;width:33.33%;padding:.82rem 0;color:var(--ink);font-size:.93rem;font-weight:650;text-decoration:none}
+nav a+a{border-left:1px solid #e9f0ed}
+nav svg, h2 svg{color:var(--green)}
+a:hover,summary:hover{color:var(--green);background:#eef8f4}
+a:focus-visible,summary:focus-visible{outline:3px solid #13816d;outline-offset:-3px}
+section{margin-top:1.6rem}
+h2{font-size:1.25rem;gap:.48rem;letter-spacing:.02em}
+h2 span,h3 span{background:#d9eae4;color:#245f53;font-size:.8rem;font-weight:600;padding:.1rem .55rem;border-radius:1rem}
+.note,.adjust,details p,footer{color:var(--muted);font-size:.85rem;line-height:1.65}
+.note{margin:.35rem .1rem .8rem}
+.stock,.panel,details.source{background:var(--paper);border:1px solid var(--rule);border-radius:1rem;box-shadow:0 2px 4px #14383104;overflow:hidden}
+.stock{margin:.65rem 0;padding:1rem}
+h4{font-size:1.1rem}
+small{font-size:.82rem;font-weight:500;color:var(--muted);margin-left:.15rem}
+.deadline{font-size:.8rem;color:var(--green);background:var(--pale);padding:.17rem .56rem;border-radius:.48rem;font-weight:600}
+dl{display:grid;grid-template-columns:31% 39% 30%;margin-top:.85rem}
+dl div:nth-child(2){text-align:center}
+dl div:last-child{text-align:right}
+dt{font-size:.8rem;color:var(--muted)}
+dd{font-size:1.16rem;font-weight:650;margin-top:.22rem;line-height:1.65}
+dl div:last-child dd{color:#ba4031;font-size:1.24rem}
+.pending dl div:is(:first-child,:last-child) dd{color:#875607;font-size:.96rem;line-height:2}
+.estimate,.adjust{border-top:1px dashed var(--rule);padding-top:.62rem;margin-top:.65rem;font-size:.82rem;color:var(--muted)}
+.estimate span{font-weight:600}
+h3{display:flex;align-items:center;gap:.5rem;font-size:1.03rem;margin:1.35rem 0 .6rem}
+.later{border-left:2px solid #c3d6d2;padding-left:.65rem}
+.later .deadline{background:#edf1f6;color:#43597a}
+table{width:100%;border-spacing:0;text-align:right;white-space:nowrap}
+th,td{padding:.74rem .36rem;border-bottom:1px solid #e7efec}
+th{font-size:.82rem;font-weight:550;background:#f7faf9;color:var(--muted)}
+td{font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:1rem}
+td:last-child,th:last-child{padding-right:1rem;color:var(--green);font-weight:700}
+tr:last-child td{border-bottom:0}
+#cost td:last-child,#cost th:last-child{background:#eaf8f1}
+details{border-top:1px solid var(--rule)}
+summary{color:var(--green);padding:.85rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer}
+details p{margin:0 1rem .8rem}
+#dividend :is(td,th):nth-child(2){text-align:left}
+time{font-weight:650}
+.source{margin-top:1.35rem}
+.source strong{color:var(--ink)}
+footer{padding:1rem .2rem 2.25rem}
+@media(max-width:380px){
+.stock{padding:.82rem .7rem}
+.later{padding-left:.35rem}
+h4{font-size:1rem}
+.deadline{padding:.16rem .35rem;font-size:.75rem}
+dt{font-size:.73rem}
+dd,dl div:last-child dd{font-size:1.04rem}
+.estimate{font-size:.75rem}
+th,td{padding:.7rem .22rem}
+td:first-child,th:first-child{padding-left:.6rem}
+td:last-child,th:last-child{padding-right:.6rem}
+td{font-size:.91rem}
+th{font-size:.76rem}
+}
+@media(max-width:345px){.later .deadline{margin-top:.15rem}dt span{font-size:.67rem}.top p{font-size:.76rem}}
+@media print{.links{display:none}.stock,.panel{break-inside:avoid}.mast,.top .row,.top p{background:white;color:black}}</style>
+</head>
+<body>
+<div class="mast"><div class="top">
+<div class="row"><b>2027 年 1 月 1 日　週五</b><span class="offline">離線版</span></div>
+<h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8v12m-2-9h4v6H3zM12 3v13m-2-9h4v6h-4zM19 5v15m-2-11h4v7h-4z"/></svg>台股日報</h1>
+<p>行情截至 2026 年 12 月 31 日收盤後 · 新臺幣</p>
+</div></div>
+<div class="links"><nav aria-label="頁面導覽"><a href="#offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z M15 5v2m0 4v2m0 4v2"/></svg>抽籤</a><a href="#cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1"/></svg>當沖</a><a href="#dividend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>除息</a></nav></div>
+<main>
+<section id="offer">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z M15 5v2m0 4v2m0 4v2"/></svg>今日可申購<span>3 檔</span></h2>
+<p class="note">依公告申購區間，按截止日排序。休假日能否送單請以券商為準。每張價差為市價減實際承銷價，再乘以 1,000 股，未扣費稅。</p>
+<article class="stock">
+ <header><h4>仲恩生醫 <small>7729</small></h4><span class="deadline">1/4 截止</span></header>
+ <dl><div><dt>實際承銷價</dt><dd>135.98</dd></div>
+ <div><dt>市價<span> · 興櫃末筆</span></dt><dd>149.50</dd></div>
+ <div><dt>每張價差</dt><dd>+13,520</dd></div></dl><div class="adjust">已定價，採實際承銷價 135.98 元，原暫定價為 158.60 元。</div></article><article class="stock pending">
+ <header><h4>兆捷 <small>6959</small></h4><span class="deadline">1/4 截止</span></header>
+ <dl><div><dt>實際承銷價</dt><dd>還沒公布</dd></div>
+ <div><dt>市價<span> · 興櫃末筆</span></dt><dd>91.60</dd></div>
+ <div><dt>每張價差</dt><dd>還沒公布</dd></div></dl><div class="estimate">暫定價 115.00 元<span>暫估每張 -23,400 元</span></div></article><article class="stock">
+ <header><h4>穎漢 <small>4562</small></h4><span class="deadline">1/5 截止</span></header>
+ <dl><div><dt>實際承銷價</dt><dd>18.00</dd></div>
+ <div><dt>市價<span> · 上市收盤</span></dt><dd>29.90</dd></div>
+ <div><dt>每張價差</dt><dd>+11,900</dd></div></dl></article>
+<h3>尚未開始<span>2 檔</span></h3>
+<div class="later"><article class="stock pending">
+ <header><h4>瑞宇 <small>6842</small></h4><span class="deadline">1/8 開始 · 1/12 截止</span></header>
+ <dl><div><dt>實際承銷價</dt><dd>還沒公布</dd></div>
+ <div><dt>市價<span> · 興櫃末筆</span></dt><dd>63.70</dd></div>
+ <div><dt>每張價差</dt><dd>還沒公布</dd></div></dl><div class="estimate">暫定價 42.00 元<span>暫估每張 +21,700 元</span></div></article><article class="stock pending">
+ <header><h4>山太士 <small>3595</small></h4><span class="deadline">1/8 開始 · 1/12 截止</span></header>
+ <dl><div><dt>實際承銷價</dt><dd>還沒公布</dd></div>
+ <div><dt>市價<span> · 興櫃末筆</span></dt><dd>354.00</dd></div>
+ <div><dt>每張價差</dt><dd>還沒公布</dd></div></dl><div class="estimate">暫定價 252.00 元<span>暫估每張 +102,000 元</span></div></article></div>
+<p class="note">未定價時，暫估價差按暫定價計算。實際繳款金額以定價公告為準。</p>
+</section>
+<section id="cost">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1"/></svg>當沖成本試算</h2>
+<p class="note">同價買賣各一張。假設手續費率 0.1425% 打 2.8 折，買賣各自捨去不足一元的部分，每筆最低 20 元。賣出按當沖稅率 0.15% 試算。</p>
+<div class="panel"><table><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><td>10</td><td>40</td><td>15</td><td>55</td></tr><tr><td>50</td><td>40</td><td>75</td><td>115</td></tr><tr><td>100</td><td>78</td><td>150</td><td>228</td></tr><tr><td>500</td><td>398</td><td>750</td><td>1,148</td></tr><tr><td>1,000</td><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table>
+<details><summary>查看不設低收、未取整的試算</summary>
+<p>按成交金額直接乘費率。實際費用依券商低收、折讓與取整方式而定。</p><table><thead><tr><th>股價</th><th>雙邊手續費</th><th>賣出稅</th><th>合計</th></tr></thead><tbody><tr><td>10</td><td>7.98</td><td>15</td><td>22.98</td></tr><tr><td>50</td><td>39.90</td><td>75</td><td>114.90</td></tr><tr><td>100</td><td>79.80</td><td>150</td><td>229.80</td></tr><tr><td>500</td><td>399</td><td>750</td><td>1,149</td></tr><tr><td>1,000</td><td>798</td><td>1,500</td><td>2,298</td></tr></tbody></table></details>
+</div>
+</section>
+<section id="dividend">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>近期除息<span>2 檔</span></h2>
+<p class="note">只列預告表中即將配發現金股利的股票。</p>
+<div class="panel"><table><thead><tr><th>除息日</th><th>股票</th><th>每股現金股利</th></tr></thead><tbody><tr><td><time>1/5</time></td><td>聯發科 <small>2454</small></td><td>24.5 元</td></tr><tr><td><time>1/18</time></td><td>青松健康 <small>6931</small></td><td>0.12 元</td></tr></tbody></table></div>
+</section>
+<details class="source"><summary>資料來源與欄位怎麼選</summary>
+<p><strong>申購資格</strong>　證交所「公開申購公告」以「申購開始日」至「申購結束日」判斷，含首尾兩日。「抽籤日期」是抽出中籤人的日期。排除取消案、公債與已截止案件。</p>
+<p><strong>定價與股數</strong>　公告註明「承銷價(元)」為暫定價，繳款依「實際承銷價(元)」。該欄寫「未訂出」時，頁面標示「還沒公布」。每張按「申購股數」計算，「承銷股數」和「實際承銷股數」是整案規模。</p>
+<p><strong>市價</strong>　用代號對照行情，名稱沿用申購表。上市用證交所 ClosingPrice，上櫃用櫃買中心 Close，兩者都是當日收盤價。興櫃用櫃買中心 LatestPrice，代表最後成交價。Average 是全日均價，買賣報價則未必成交。</p>
+<p><strong>除息</strong>　取證交所「除權除息預告表」的「除權除息日期」與「現金股利」。「除權息」須含息，排除 ETF 和單純除權。配股率表示股數比例，現金增資認購價是認購成本。</p>
+</details>
+<footer>依隨附的證交所及櫃買中心清單製作。頁面不會自動更新，股利以公司公告為準。</footer>
+</main>
+<!-- 獨立核對程式，供原始檔所在資料夾內的 Python 離線重算。網頁不執行此段。
+from pathlib import Path
+from html.parser import HTMLParser
+import re,json
+from datetime import datetime
+from fractions import Fraction as F
+class Page(HTMLParser):
+ def __init__(self):
+  super().__init__()
+  self.tags=[]
+  self.words=[]
+  self.ids=set()
+  self.links=[]
+ def handle_starttag(self,t,attrs):
+  a=dict(attrs)
+  if 'id' in a:
+   assert a['id'] not in self.ids
+   self.ids.add(a['id'])
+  assert not ('src' in a or t in ('link','script','iframe','object','form'))
+  if 'href' in a:self.links.append(a['href'])
+  if t not in ('meta','br','hr'):self.tags.append(t)
+ def handle_endtag(self,t):
+  assert self.tags.pop()==t
+ def handle_data(self,data):
+  if 'style' not in self.tags and data.strip():self.words.append(data.strip())
+html=Path('index.html').read_text()
+parser=Page()
+parser.feed(html)
+parser.close()
+assert not parser.tags and all(h in ['#'+i for i in parser.ids] for h in parser.links)
+assert not re.search(r'@import|url\s*\(',re.sub(r'<!-{2}.*?-{2}>', '',html,flags=re.S),re.I)
+shown=' '.join(parser.words)
+actual=re.findall(r'[+-]?\d[\d,]*(?:\.\d+)?',shown)
+def read(key):
+ return json.loads(Path('lists',key+'.json').read_bytes())
+readme=Path('README.md').read_text()
+asof,day=[datetime(*map(int,t)) for t in re.findall(r'(\d+) 年 (\d+) 月 (\d+) 日',readme)]
+assert day.weekday()==4 and '週五' in shown
+expect=[day.year,day.month,day.day,asof.year,asof.month,asof.day]
+markets=[read(x+'_prices') for x in ('emerging','otc','listed')]
+assert {int(q['Date'])+19110000 for m in markets for q in m}=={int(asof.strftime('%Y%m%d'))}
+def datekey(s):return int(s.replace('/',''))+19110000
+today=int(day.strftime('%Y%m%d'))
+off=read('public_offering_2027')['data']
+eligible=[r for r in off if r[4] in {'初上市','初上櫃','創新板初上市','上市增資'} and not r[-1].strip() and datekey(r[6])>=today]
+assert {r[13] for r in eligible}=={'1,000'}
+for future in (False,True):
+ rows=sorted([r for r in eligible if (datekey(r[5])>today)==future],key=lambda r:r[6])
+ expect.append(len(rows))
+ if not future:expect.append(1000)
+ for r in rows:
+  code=r[3]
+  q,=[q for board in markets for q in board if code in (q.get('Code'),q.get('SecuritiesCompanyCode'))]
+  price=F(q.get('LatestPrice') or q.get('Close') or q['ClosingPrice'])
+  expect.append(code)
+  for s in ([r[5],r[6]] if future else [r[6]]):expect.extend(map(int,s.split('/')[1:]))
+  assert r[2]+' '+code in shown
+  offer=F(r[9])
+  if r[10]=='未訂出':
+   expect.extend([price,offer,(price-offer)*1000])
+   print(code, 'pending',price,'estimate',int((price-offer)*1000))
+  else:
+   final=F(r[14].replace(',',''))/int(r[8].replace(',',''))
+   assert final==F(r[10])
+   diff=(price-final)*1000
+   expect.extend([final,price,diff])
+   if final!=offer:expect.extend([final,offer])
+   print(code, 'final',float(final),float(price),int(diff))
+assert shown.count('還沒公布')==2*sum(r[10]=='未訂出' for r in eligible)+1
+expect+=['0.1425','2.8',20,'0.15']
+for exact in [False,True]:
+ for p in (10,50,100,500,1000):
+  side=F(399*p,1000)
+  both=2*(side if exact else max(20,side.numerator//side.denominator))
+  tax=F(p*3,2)
+  expect.extend([p,both,tax,tax+both])
+coming=[]
+for r in read('ex_dividend_coming')['data']:
+ code,iso=r[8].split(',')
+ if int(iso)<today or code.startswith('00') or r[3]=='權':continue
+ when=datetime.strptime(iso,'%Y%m%d')
+ assert r[0]==f'{when.year-1911}年{when:%m月%d日}'
+ assert r[2]+' '+code in shown
+ assert F(r[7])==F(r[9].split(',')[1])
+ coming.append((when,code,F(r[7])))
+expect.append(len(coming))
+for d,c,v in sorted(coming):expect.extend([d.month,d.day,c,v])
+print(len(expect),len(actual))
+assert len(expect)==len(actual)
+for idx,(x,y) in enumerate(zip(expect,actual)):
+ assert F(x)==F(y.replace(',','')),(idx,x,y)
+print('OK',len(expect),'numeric tokens incl. dates, hidden tables, codes and counts. Internal links only.')
+print(list(Path('.').iterdir()))
+-->
+</body></html>

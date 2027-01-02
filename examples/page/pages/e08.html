@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b393b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>台股手帳｜2027 年 1 月 1 日</title>
+<style>
+:root{--ink:#142e30;--muted:#526969;--sea:#08695f;--line:#e2e9e6;--mint:#e3f4ed;--paper:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b393b;color:white}
+.banner,nav,main, .navwrap>div{max-width:680px;margin:auto}
+.banner{position:relative;isolation:isolate;overflow:hidden;padding:24px 20px 23px}
+.landscape{height:100%;position:absolute;right:0;bottom:0;z-index:-1;width:62%}
+.date{color:#d1ede3;font-weight:600;font-size:14px;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.date:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffcf80}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;letter-spacing:.08em;margin:4px 0 3px}
+.sub{font-size:13px;color:#d4e7df}
+.navwrap{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav{display:flex}
+nav a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--sea);font-weight:650;font-size:15px;min-height:50px;flex:1;position:relative}
+nav a+a:before{position:absolute;content:"";height:16px;left:0;border-left:1px solid var(--line)}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover,nav a:active{background:var(--mint)}
+main{padding:4px 14px 44px}
+section,aside{scroll-margin-top:64px;margin-top:22px}
+h2{font-size:21px;display:flex;align-items:center;gap:8px;margin:0 3px 9px;letter-spacing:.025em}
+h2:before{content:"";width:4px;height:20px;border-radius:3px;background:var(--sea)}
+.count{color:var(--sea);background:#dcedE6;padding:2px 9px;font-size:13px;border-radius:15px;letter-spacing:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #19373506;overflow:hidden}
+.meta{font-size:13px;color:var(--muted);padding:13px 14px 10px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:13px 4px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+th:last-child,td:last-child{padding-right:14px}
+thead{background:#f3f8f6;color:var(--muted);font-size:13px}
+th{font-weight:600}
+thead th{padding-block:8px}
+tbody tr+tr{border-top:1px solid var(--line)}
+small,.detail{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.55}
+td:last-child{font-weight:700;font-size:18px}
+.up{color:#bb3737}
+.down{color:#087559}
+.flag{font-size:12px;font-weight:500;color:#8c5207}
+.pending{display:block;font-size:13px;color:#84510e}
+h3{font-size:16px;display:flex;gap:8px;align-items:center;padding:13px 14px 10px;background:#fdf6e9;color:#754807;border-top:1px solid #f5e7cd}
+h3 span{font-size:13px;font-weight:500;margin-left:auto}
+.future thead{background:#fdf6e9;color:#786342}
+.offers{table-layout:fixed}
+.offers th:first-child{width:29%}
+.offers th:nth-child(2){width:24%}
+.offers th:nth-child(3){width:18%}
+.note,details.info{font-size:13px;color:var(--muted);line-height:1.7}
+.note{padding:11px 14px;background:#f8faf9;border-top:1px solid var(--line)}
+.note strong{color:#805019}
+details.info{border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--sea);font-weight:600;padding:12px 14px;min-height:44px}
+.info p{margin:0 14px 12px;overflow-wrap:anywhere}
+b{font-weight:650;color:var(--ink)}
+.fees tbody td:last-child,.divs tbody td:last-child{color:var(--sea)}
+.fees th:not(:first-child),.fees td:not(:first-child){width:25%}
+.fees tbody :is(th,td){padding-block:10px}
+.switch{padding:0 14px 12px;display:flex;align-items:center;gap:4px}
+.switch label{display:block;flex:1;text-align:center;background:#f1f4f2;color:var(--muted);font-size:14px;font-weight:600;border-radius:9px;padding:10px 3px;cursor:pointer}
+input{opacity:0;position:absolute;width:1px;height:1px}
+#low:checked~.switch [for=low],#none:checked~.switch [for=none]{background:var(--sea);color:white}
+#low:focus-visible~.switch [for=low],#none:focus-visible~.switch [for=none]{outline:3px solid #d49d3b}
+#low:checked~.no-min,#none:checked~.minimum{display:none}
+aside{font-size:14px}
+aside>p{font-size:13px;color:var(--muted);margin:0 3px 12px}
+aside summary{font-size:15px;background:#fbfcfb}
+aside details+details{border-top:1px solid var(--line)}
+ul{list-style:none;padding:0;margin:0}
+li{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;justify-content:space-between}
+li span{font-size:13px;color:var(--muted);text-align:right}
+li b{flex-shrink:0}
+.back{display:block;text-align:center;margin-top:18px;color:var(--sea);text-decoration:none;padding:10px}
+@media(max-width:380px){
+main{padding-inline:9px}
+th,td{padding-inline:2px}
+th:first-child,td:first-child{padding-left:9px}
+th:last-child,td:last-child{padding-right:9px}
+table{font-size:15px}
+td:last-child{font-size:16px}
+small,.flag{font-size:11px}
+.meta,.note{padding-inline:10px}
+nav a{font-size:14px;gap:4px}
+}
+@media(max-width:345px){
+.offers{font-size:14px}
+.offers small{letter-spacing:-.045em}
+.pending{font-size:12px}
+.offers td:last-child{font-size:15px}
+nav svg{display:none}
+.banner{padding-left:13px}.sub{font-size:12px}
+li{padding-inline:10px}
+}
+@media print{.navwrap,.back{display:none}tr,.note,h2{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="banner">
+<svg class="landscape" viewBox="0 0 260 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="0.6"><stop stop-color="#0b393b"/><stop offset="1" stop-color="#236161"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#0b393b"/><stop offset=".65" stop-color="#0b393b" stop-opacity="0"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5a2"/><stop offset="1" stop-color="#ffa962"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H260V160H0Z"/>
+<circle cx="177" cy="78" r="40" fill="url(#light)"/>
+<g stroke="#ffe6a7" stroke-linecap="round" opacity=".65"><path d="M101 68h49m-27-5h13m76-9h33m-28 4h10M133 81h27"/></g>
+<path d="M0 121L72 84 91 89 126 77 166 101 187 92 215 104 260 66V160H0" fill="#699c8a"/>
+<path d="M0 142L81 113 121 93 147 105 182 116 226 94 260 101V160H0" fill="#40837c"/>
+<path fill="#225858" d="M65 143V126h23v-16h9v12h7v-9h18v7h6v-16h10v-4h7v21h11v-11h9v17h9v-13h10v-12h13v19h12v-10h9v-6h10v21h6V98h12v23h14v39H65Z"/>
+<g fill="#103f41">
+<path d="M190 139v-23l4-21-2-8h2l-2-8h2l-2-8h2l-2-8h2l-2-8h2l-2-8h4V36h2V25h1v11h2v11h4l-2 8h2l-2 8h2l-2 8h2l-2 8h2l-2 8h2l-2 8 4 21v23Z"/>
+<path d="M100 151v-20h12v-12h10v15h9v-8h16v-10h10v17h18v-14h8v12h37v-16h8v-11h2v11h3v11h13v-7h14v41H100Z"/>
+</g>
+<path stroke="#f8ca84" stroke-width="2" stroke-dasharray="2 3" d="M194 106h9m-9 5h9m-51 12v7m29-6v8m43-12h6m-7 5h6m18 1h9m-142-2h6"/>
+<path d="M0 145Q39 113 99 134T197 138T260 132V160H0Z" fill="#0b393b"/>
+<path fill="url(#fade)" d="M0 0H260V160H0Z"/>
+<path d="M107 43q5-1 8 3 2-5 7-6m4-10q4 0 6 3 1-3 5-4" fill="none" stroke="#e6dbb5" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
+<div class="date">2027.01.01　週五</div>
+<h1>台股手帳</h1>
+<p class="sub">離線版 · 行情日 2026/12/31</p>
+</div></header>
+<div class="navwrap"><nav aria-label="頁面導覽">
+<a href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 6v2m0 3v2m0 3v2"/></svg>股票抽籤</a>
+<a href="#cost"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></svg>當沖成本</a>
+<a href="#cash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>除息日程</a>
+</nav></div>
+<main>
+<section id="offers"><h2>今天可申購<span class="count">3 檔</span></h2>
+<div class="card"><p class="meta">按公告申購期間列出，假日能否送件請洽券商。</p>
+<table class="offers open" aria-label="申購期間內的股票"><thead><tr><th scope="col">股票</th><th scope="col">承銷價</th><th scope="col">市價</th><th scope="col">一張價差</th></tr></thead><tbody>
+<tr><th scope="row">仲恩生醫<small>7729 · 1/4 止</small></th>
+<td>135.98<small>已定價</small></td><td>149.50<small>興櫃最新</small></td>
+<td class="up">+13,520<small>按實際價</small></td></tr>
+<tr><th scope="row">兆捷<small>6959 · 1/4 止</small></th>
+<td><span class="pending">還沒公布</span><small>暫定 115</small></td><td>91.60<small>興櫃最新</small></td>
+<td class="down">-23,400<small class="flag">暫估</small></td></tr>
+<tr><th scope="row">穎漢<small>4562 · 1/5 止</small></th>
+<td>18<small>已定價</small></td><td>29.90<small>上市收盤</small></td>
+<td class="up">+11,900<small>按實際價</small></td></tr>
+</tbody></table>
+<h3>1/8 開始申購<span>尚未開放 · 2 檔</span></h3>
+<table class="offers future" aria-label="尚未開始申購的股票"><thead><tr><th scope="col">股票</th><th scope="col">承銷價</th><th scope="col">市價</th><th scope="col">一張價差</th></tr></thead><tbody>
+<tr><th scope="row">瑞宇<small>6842 · 1/12 止</small></th>
+<td><span class="pending">還沒公布</span><small>暫定 42</small></td><td>63.70<small>興櫃最新</small></td>
+<td class="up">+21,700<small class="flag">暫估</small></td></tr>
+<tr><th scope="row">山太士<small>3595 · 1/12 止</small></th>
+<td><span class="pending">還沒公布</span><small>暫定 252</small></td><td>354.00<small>興櫃最新</small></td>
+<td class="up">+102,000<small class="flag">暫估</small></td></tr>
+</tbody></table>
+<p class="note">金額均為新臺幣元。一張價差＝（市價 − 承銷價）× 1,000 股，未扣費稅。<strong>暫估</strong>用暫定價計算，定價與賣出時的市價都可能改變。</p>
+<details class="info"><summary>承銷價與市價怎麼選？</summary>
+<p>公告備註說明，繳款以「實際承銷價(元)」為準，「承銷價(元)」是暫定價。仲恩生醫暫定 158.6 元，已定價 135.98 元，因此用後者。實際價為「未訂出」時顯示「還沒公布」。</p>
+<p>按「申購開始日」到「申購結束日」判定，含首尾兩天。抽籤日、撥券日都在申購之後。一張依「申購股數」計算，兩個承銷股數欄是整案規模。</p>
+<p>依證券代號比對行情，名稱沿用申購公告，兆捷在興櫃表稱為兆捷科技。上市取 ClosingPrice，上櫃取 Close，兩者都是收盤價。興櫃用 LatestPrice（最新成交價），Average 是全日均價，買賣報價也未必成交。</p>
+</details></div></section>
+<section id="cost"><h2>當沖成本</h2>
+<div class="card">
+<p class="meta">同價買賣各一張 · 手續費 2.8 折 · 單位為元</p>
+<input type="radio" name="limit" id="low" checked><input type="radio" name="limit" id="none">
+<div class="switch"><label for="low">每筆最低 20 元</label><label for="none">無最低手續費</label></div>
+<table class="fees minimum" aria-label="每筆最低收費試算"><thead><tr><th scope="col">股價</th><th scope="col">雙邊手續費</th><th scope="col">賣出稅</th><th scope="col">合計</th></tr></thead><tbody>
+<tr><th scope="row">10</th><td>40</td><td>15</td><td>55</td></tr>
+<tr><th scope="row">50</th><td>40</td><td>75</td><td>115</td></tr>
+<tr><th scope="row">100</th><td>78</td><td>150</td><td>228</td></tr>
+<tr><th scope="row">500</th><td>398</td><td>750</td><td>1,148</td></tr>
+<tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr>
+</tbody></table>
+<table class="fees no-min" aria-label="無最低收費試算"><thead><tr><th scope="col">股價</th><th scope="col">雙邊手續費</th><th scope="col">賣出稅</th><th scope="col">合計</th></tr></thead><tbody>
+<tr><th scope="row">10</th><td>6</td><td>15</td><td>21</td></tr>
+<tr><th scope="row">50</th><td>38</td><td>75</td><td>113</td></tr>
+<tr><th scope="row">100</th><td>78</td><td>150</td><td>228</td></tr>
+<tr><th scope="row">500</th><td>398</td><td>750</td><td>1,148</td></tr>
+<tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr>
+</tbody></table>
+<p class="note"><b>試算假設</b>　每邊成交金額 × 0.1425% × 0.28，折後各自捨去不足一元，再套用每筆低消。假設符合當沖優惠，賣出稅按成交金額 × 0.15% 計。</p>
+<details class="info"><summary>不取整、不計低消時的明細</summary>
+<p>這是直接套用費率的數學結果。清單未附券商收費、折讓方式與當日適用稅率，實付金額以券商對帳單為準。</p>
+<table class="fees exact" aria-label="未取整試算"><thead><tr><th scope="col">股價</th><th scope="col">雙邊手續費</th><th scope="col">賣出稅</th><th scope="col">合計</th></tr></thead><tbody>
+<tr><th scope="row">10</th><td>7.98</td><td>15</td><td>22.98</td></tr>
+<tr><th scope="row">50</th><td>39.9</td><td>75</td><td>114.9</td></tr>
+<tr><th scope="row">100</th><td>79.8</td><td>150</td><td>229.8</td></tr>
+<tr><th scope="row">500</th><td>399</td><td>750</td><td>1,149</td></tr>
+<tr><th scope="row">1,000</th><td>798</td><td>1,500</td><td>2,298</td></tr>
+</tbody></table>
+</details></div></section>
+<section id="cash"><h2>接下來除息<span class="count">2 檔</span></h2><div class="card">
+<table class="divs" aria-label="個股除息日程"><thead><tr><th scope="col">除息日</th><th scope="col">股票</th><th scope="col">每股現金股利</th></tr></thead><tbody>
+<tr><th scope="row">1/5（二）</th><td>聯發科<small>2454</small></td><td>24.5 元</td></tr>
+<tr><th scope="row">1/18（一）</th><td>青松健康<small>6931</small></td><td>0.12 元</td></tr>
+</tbody></table>
+<p class="note">依證交所預告表的「除權除息日期」排序。每股配息取「現金股利」，參考價試算欄用於估算股價。除息日與股利入帳日不同。</p></div></section>
+<aside><h2>未列入的項目<span class="count">32 筆</span></h2>
+<p>資料截至 2026/12/31 收盤後，取自證交所公開申購公告、除權除息預告表及上市行情，另比對櫃買中心上櫃、興櫃行情。三份行情表僅供查價。此頁離線保存，不會自動更新。</p>
+<div class="card">
+<details open><summary>公開申購 · 12 筆</summary><ul>
+<li><b>116央債甲01<small>A161AA</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債甲01<small>A161AB</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債甲01<small>A161AC</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債甲01<small>A161AD</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債甲01<small>A161AO</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債乙01<small>A162AA</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債乙01<small>A162AB</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債乙01<small>A162AC</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債乙01<small>A162AD</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>116央債乙01<small>A162AO</small></b><span>中央登錄公債，非股票</span></li>
+<li><b>碩正<small>7669</small></b><span>已取消申購</span></li>
+<li><b>超秦<small>8345</small></b><span>已於 2026/12/30 截止申購</span></li>
+</ul></details>
+<details open><summary>除權除息 · 20 筆</summary><ul>
+<li><b>主動國泰動能高息<small>00400A</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>主動摩根台灣鑫收<small>00401A</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>主動中信台灣收益<small>00406A</small></b><span>ETF，非個股</span></li>
+<li><b>元大高股息<small>0056</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>群益半導體收益<small>00927</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>統一台灣高息動能<small>00939</small></b><span>ETF，非個股</span></li>
+<li><b>元大台灣價值高息<small>00940</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>野村趨勢動能高息<small>00944</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>群益科技高息成長<small>00946</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>群益優選非投等債<small>00953B</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>主動聯博全球非投<small>00984D</small></b><span>ETF，非個股</span></li>
+<li><b>群益ESG投等債0-5<small>00985B</small></b><span>ETF，非個股。配息還沒公布</span></li>
+<li><b>葡萄王<small>1707</small></b><span>2026/12/30 已除息</span></li>
+<li><b>千興<small>2025</small></b><span>僅除權，無除息</span></li>
+<li><b>汎德永業<small>2247</small></b><span>2026/12/30 已除息</span></li>
+<li><b>禾伸堂<small>3026</small></b><span>僅除權，無除息</span></li>
+<li><b>新唐<small>4919</small></b><span>僅除權，無除息</span></li>
+<li><b>邁科<small>6831</small></b><span>2026/12/30 已除權。無除息</span></li>
+<li><b>全福生技<small>6885</small></b><span>2026/12/31 已除權。無除息</span></li>
+<li><b>聚賢研發-創<small>7631</small></b><span>2026/12/30 已除息</span></li>
+</ul></details>
+</div><a class="back" href="#top">回到頁首 ↑</a></aside></main></body></html>
